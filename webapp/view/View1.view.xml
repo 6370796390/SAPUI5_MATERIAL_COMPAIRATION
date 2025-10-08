@@ -1,0 +1,120 @@
+<mvc:View
+    controllerName="btp.materialcompairision.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:plugins="sap.m.plugins"
+    xmlns:dnd="sap.ui.core.dnd"
+    xmlns="sap.m"
+    height="100%"
+    displayBlock="true">
+
+    <l:Splitter
+        id="mainSplitter"
+        height="100%"
+        width="100%"
+        orientation="Horizontal">
+
+        <l:contentAreas>
+            <!-- LEFT COLUMN: Moto Edge 60 Pro (50%) -->
+            <Page title="Product 1" showHeader="true" backgroundDesign="List">
+                <layoutData>
+                    <l:SplitterLayoutData size="50%"/>
+                </layoutData>
+
+                <Table
+                    id="availableTable"
+                    mode="SingleSelectMaster"
+                    growing="true"
+                    alternateRowColors="true"
+                    sticky="ColumnHeaders"
+                    backgroundDesign="Translucent"
+                    headerDesign="Standard"
+                    growingScrollToLoad="true"
+                    growingThreshold="10"
+                    inset="false"
+                    items="{AvailableProductsModel>/ProductCollection}">
+
+                    <headerToolbar>
+                        <OverflowToolbar design="Solid">
+                            <Title text="Moto Edge 60 Pro - Materials" level="H2" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column width="50%"><Text text="Category" /></Column>
+                        <Column hAlign="End" width="50%"><Text text="Product Material" /></Column>
+                    </columns>
+
+                    <!-- Drag & Drop Config -->
+                    <dragDropConfig>
+                        <dnd:DragInfo groupName="compareGroup" sourceAggregation="items" />
+                        <dnd:DropInfo
+                            groupName="compareGroup"
+                            dropPosition="On"
+                            dropLayout="Vertical"
+                            drop="onDropAvailableProductsTable" />
+                    </dragDropConfig>
+
+                    <items>
+                        <ColumnListItem type="Inactive" vAlign="Middle">
+                            <cells>
+                                <ObjectIdentifier title="{AvailableProductsModel>Category}" />
+                                <ObjectStatus text="{AvailableProductsModel>Name}" state="Success"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Page>
+
+            <!-- RIGHT COLUMN: Samsung Z7 Flip (50%) -->
+            <Page title="Product 2" showHeader="true" backgroundDesign="Transparent">
+                <layoutData>
+                    <l:SplitterLayoutData size="50%"/>
+                </layoutData>
+
+                <Table
+                    id="selectedTable"
+                    mode="SingleSelectMaster"
+                    alternateRowColors="false"
+                    sticky="ColumnHeaders"
+                    backgroundDesign="Solid"
+                    growingScrollToLoad="true"
+                    growing="true"
+                    growingThreshold="10"
+                    inset="false"
+                    items="{SelectedProductsModel>/ProductCollection}">
+
+                    <headerToolbar>
+                        <OverflowToolbar design="Transparent">
+                            <Title text="Samsung Z7 Flip - Materials" level="H2"/>
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column width="50%"><Text text="Category" /></Column>
+                        <Column hAlign="End" width="50%"><Text text="Product Material" /></Column>
+                    </columns>
+
+                    <!-- Drag & Drop Config -->
+                    <dragDropConfig>
+                        <dnd:DragInfo groupName="compareGroup" sourceAggregation="items" />
+                        <dnd:DropInfo
+                            groupName="compareGroup"
+                            dropPosition="On"
+                            dropLayout="Vertical"
+                            drop="onDropSelectedProductsTable" />
+                    </dragDropConfig>
+
+                    <items>
+                        <ColumnListItem type="Inactive" vAlign="Middle">
+                            <cells>
+                                <ObjectIdentifier title="{SelectedProductsModel>Category}" />
+                                <ObjectStatus text="{SelectedProductsModel>Name}" state="Information"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </Page>
+        </l:contentAreas>
+    </l:Splitter>
+</mvc:View>
